@@ -1,0 +1,47 @@
+{
+  "ui": {
+    "base_url": "https://www.kinopoisk.ru/",
+    "movie_page_url": "https://www.kinopoisk.ru/film/435/",
+    "search_queries": {
+      "matrix": "матрица",
+      "green_mile": "зеленая миля"
+    },
+    "expected_titles": {
+      "main_page": "Кинопоиск",
+      "movie_page": "Зеленая миля"
+    }
+  },
+  "api": {
+    "base_url": "https://api.kinopoisk.dev/v1.4",
+    "movies": {
+      "green_mile": {
+        "id": 435,
+        "name": "Зеленая миля",
+        "year": 1999
+      },
+      "matrix": {
+        "id": 301,
+        "name": "Матрица",
+        "year": 1999
+      }
+    },
+    "search_queries": {
+      "movie_name": "матрица",
+      "year": 2020,
+      "genre": "комедия",
+      "type": "tv-series"
+    },
+    "limits": {
+      "small": 5,
+      "medium": 10
+    }
+  },
+  "test_config": {
+    "timeouts": {
+      "page_load": 20,
+      "captcha_wait": 120,
+      "element_wait": 15
+    },
+    "retry_attempts": 2
+  }
+}
