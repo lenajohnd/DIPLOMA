@@ -2,6 +2,7 @@ import requests
 import allure
 from config.settings import Config, TEST_DATA
 
+
 class KinopoiskAPI:
     """Унифицированный класс для работы с API КиноПоиска."""
 

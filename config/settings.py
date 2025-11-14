@@ -21,12 +21,14 @@ class Config:
         try:
             current_dir = os.path.dirname(os.path.abspath(__file__))
             project_root = os.path.dirname(current_dir)
-            test_data_path = os.path.join(project_root, 'testdata', 'test_data.json')
+            test_data_path = os.path.join(project_root,
+                                          'testdata', 'test_data.json')
 
             with open(test_data_path, 'r', encoding='utf-8') as file:
                 return json.load(file)
         except FileNotFoundError:
-            raise Exception(f"Файл test_data.json не найден по пути: {test_data_path}")
+            raise Exception(f"Файл test_data.json не найден по пути: "
+                            f"{test_data_path}")
         except json.JSONDecodeError:
             raise Exception("Ошибка чтения JSON файла")
 

@@ -4,10 +4,12 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from config.settings import TEST_DATA
+from selenium.common.exceptions import TimeoutException
 
 
 class KinopoiskUI:
-    """Унифицированный класс для UI тестов КиноПоиска (включая Captcha и Page методы)."""
+    """Унифицированный класс для UI тестов КиноПоиска
+    (включая Captcha и Page методы)."""
 
     def __init__(self, driver):
         self.driver = driver
@@ -18,9 +20,10 @@ class KinopoiskUI:
         """Проверка наличия капчи."""
         try:
             page_text = self.driver.page_source.lower()
-            captcha_indicators = ["captcha", "капча", "робот", "smartcaptcha", "вы не робот"]
+            captcha_indicators = ["captcha", "капча", "робот",
+                                  "smartcaptcha", "вы не робот"]
             return any(word in page_text for word in captcha_indicators)
-        except:
+        except Exception:
             return False
 
     def _wait_for_captcha_solution(self):
@@ -33,7 +36,9 @@ class KinopoiskUI:
         print("=" * 50)
 
         try:
-            captcha_wait = WebDriverWait(self.driver, self.captcha_timeout, poll_frequency=10)
+            captcha_wait = WebDriverWait(self.driver,
+                                         self.captcha_timeout,
+                                         poll_frequency=10)
             captcha_solved = captcha_wait.until(
                 lambda driver: not self._check_captcha()
             )
@@ -55,8 +60,9 @@ class KinopoiskUI:
         self.driver.get(url)
 
         try:
-            self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "body")))
-        except:
+            self.wait.until(EC.presence_of_element_located(
+                (By.TAG_NAME, "body")))
+        except TimeoutException:
             print("Страница загружается медленно...")
 
         if self._check_captcha():
@@ -65,8 +71,9 @@ class KinopoiskUI:
                 print("Перезагружаем страницу после решения капчи...")
                 self.driver.get(url)
                 try:
-                    self.wait.until(EC.presence_of_element_located((By.TAG_NAME, "body")))
-                except:
+                    self.wait.until(EC.presence_of_element_located(
+                        (By.TAG_NAME, "body")))
+                except TimeoutException:
                     pass
                 return True
             else:
@@ -89,13 +96,14 @@ class KinopoiskUI:
 
             for selector in search_selectors:
                 try:
-                    element = self.driver.find_element(By.CSS_SELECTOR, selector)
+                    element = (self.driver.find_element
+                               (By.CSS_SELECTOR, selector))
                     if element.is_displayed():
                         return True
-                except:
+                except Exception:
                     continue
             return False
-        except:
+        except Exception:
             return False
 
     def _search_movie(self, movie_name):
@@ -111,9 +119,10 @@ class KinopoiskUI:
             search_input = None
             for selector in search_selectors:
                 try:
-                    search_input = self.driver.find_element(By.CSS_SELECTOR, selector)
+                    search_input = (self.driver.find_element
+                                    (By.CSS_SELECTOR, selector))
                     break
-                except:
+                except Exception:
                     continue
 
             if not search_input:
@@ -131,9 +140,10 @@ class KinopoiskUI:
             search_button = None
             for selector in button_selectors:
                 try:
-                    search_button = self.driver.find_element(By.CSS_SELECTOR, selector)
+                    search_button = (self.driver.find_element
+                                     (By.CSS_SELECTOR, selector))
                     break
-                except:
+                except Exception:
                     continue
 
             if search_button:
@@ -145,7 +155,7 @@ class KinopoiskUI:
                 WebDriverWait(self.driver, 10).until(
                     EC.presence_of_element_located((By.TAG_NAME, "body"))
                 )
-            except:
+            except TimeoutException:
                 pass
 
             return True
